@@ -2,16 +2,16 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade | Spinova",
+  title: "Política de Privacidade",
   description: "Política de Privacidade da Spinova - Como tratamos seus dados e cookies",
 }
 
 export default function PrivacyPolicy() {
   return (
-    <div className="container max-w-4xl py-12 md:py-16">
+    <div className="mx-auto w-full max-w-4xl px-5 py-14 md:px-10 md:py-20">
       <h1 className="text-3xl font-bold mb-8">Política de Privacidade</h1>
 
-      <div className="prose prose-invert max-w-none">
+      <div className="text-[15px] leading-relaxed text-[#C9CED8] [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1.5 [&_a]:underline [&_strong]:text-white">
         <p>Última atualização: 17 de maio de 2025</p>
 
         <h2>1. Introdução</h2>
