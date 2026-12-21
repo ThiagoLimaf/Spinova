@@ -28,8 +28,9 @@ export async function POST(request: Request) {
   const nome = clean(body.nome, 120)
   const email = clean(body.email, 200)
   const empresa = clean(body.empresa, 160)
+  const mensagem = String(body.mensagem ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 2000)
   const origem = clean(body.origem, 300)
-  if (!nome || !empresa || !EMAIL.test(email)) {
+  if (!nome || !empresa || !mensagem || !EMAIL.test(email)) {
     return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 422 })
   }
 
@@ -45,6 +46,9 @@ export async function POST(request: Request) {
     `Nome: ${nome}`,
     `E-mail: ${email}`,
     `Empresa: ${empresa}`,
+    "",
+    "O que deseja:",
+    mensagem,
     "",
     `Enviado de: ${origem || "site"}`,
     `Data: ${new Date().toLocaleString("pt-BR", { timeZone: "America/Recife" })}`,
